@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنصة الرقمية للهيكل المؤسسي الذكي - بلدية البطائح</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="profile">
+      <div class="avatar">👨🏻‍💼</div>
+      <h3>أ. أحمد محمد العامري</h3>
+      <p>المدير العام</p><span>● متصل</span>
+    </div>
+    <nav id="menu"></nav>
+    <button class="collapse" onclick="toggleSidebar()">طي القائمة</button>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div class="logos"><b>حكومة الشارقة</b><b class="gold">بلدية البطائح</b></div>
+      <button class="hamb" onclick="toggleSidebar()">☰</button>
+      <div class="title">
+        <h1>المنصة الرقمية للهيكل المؤسسي الذكي</h1>
+        <h2>بلدية البطائح</h2>
+        <p>هيكل ذكي • إنجاز مستدام • ابتكار متجدد</p>
+      </div>
+      <div class="tools"><span>🔔 5</span><span>✉️ 3</span><span>خروج</span></div>
+    </header>
+
+    <section class="timebar">
+      <div>🕙 <b id="utcTime"></b><small> UTC</small></div>
+      <div>📅 <b id="localDate"></b></div>
+    </section>
+
+    <section class="cards">
+      <div class="card"><h4>عدد الموظفين</h4><b>1,258</b><span>موظف وموظفة</span></div>
+      <div class="card"><h4>عدد الإدارات</h4><b>9</b><span>إدارة</span></div>
+      <div class="card"><h4>عدد الأقسام</h4><b>45</b><span>قسم</span></div>
+      <div class="card"><h4>نسبة الإنجاز العامة</h4><b class="green">89%</b><span>ممتاز</span></div>
+      <div class="card"><h4>المهام المتأخرة</h4><b class="red">23</b><span>مهمة</span></div>
+      <div class="card"><h4>طلبات التأمين</h4><b class="gold">18</b><span>طلب</span></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel wide" id="orgPanel">
+        <h3>الهيكل التنظيمي التفاعلي</h3>
+        <div class="org" id="orgChart"></div>
+      </article>
+      <article class="panel">
+        <h3>مهام اليوم</h3>
+        <div id="todayTasks"></div>
+      </article>
+      <article class="panel wide" id="calendarPanel">
+        <h3>تقويم المهام السنوي</h3>
+        <div class="calendarControls"><button onclick="prevMonth()">‹</button><b id="monthTitle"></b><button onclick="nextMonth()">›</button></div>
+        <div class="calendar" id="calendar"></div>
+      </article>
+      <article class="panel" id="insurancePanel">
+        <h3>التأمين الصحي</h3>
+        <div class="actions">
+          <button onclick="setInsuranceType('إضافة موظف')">إضافة</button>
+          <button onclick="setInsuranceType('تعديل بيانات موظف')">تعديل</button>
+          <button onclick="setInsuranceType('إلغاء موظف')">إلغاء</button>
+          <button onclick="setInsuranceType('إضافة تابع')">إضافة تابع</button>
+        </div>
+        <form class="form" onsubmit="event.preventDefault(); addInsuranceRequest();">
+          <input id="insType" value="إضافة موظف" readonly>
+          <input id="insTitle" placeholder="عنوان الرسالة" readonly>
+          <input id="empName" placeholder="اسم الموظف">
+          <input id="empNo" placeholder="الرقم الوظيفي">
+          <input id="eid" placeholder="رقم الهوية الإماراتية">
+          <select id="priority"><option>عادي</option><option>عاجل</option></select>
+          <textarea id="notes" placeholder="ملاحظات الطلب"></textarea>
+          <input type="file" id="insFiles" multiple>
+          <button class="primary">حفظ طلب التأمين</button>
+        </form>
+      </article>
+      <article class="panel wide" id="taskFormPanel">
+        <h3>إضافة / تعديل مهمة يومية</h3>
+        <form class="form taskForm" onsubmit="event.preventDefault(); addTask();">
+          <input id="taskTitle" placeholder="عنوان المهمة" required>
+          <select id="taskDept"></select>
+          <select id="taskSection"></select>
+          <input id="taskEmployee" placeholder="اسم الموظف">
+          <input id="taskDate" type="date">
+          <input id="taskTime" type="time">
+          <select id="taskStatus"><option>مكتملة</option><option>قيد التنفيذ</option><option>بانتظار الاعتماد</option><option>متأخرة</option></select>
+          <input id="taskProgress" type="number" min="0" max="100" placeholder="نسبة الإنجاز">
+          <input id="taskAttach" type="file" multiple>
+          <div class="actions full">
+            <button class="primary">حفظ</button><button type="button" onclick="printTasks()">طباعة</button><button type="button" onclick="exportCSV()">تصدير Excel</button><button type="button" onclick="sendReport()">إرسال</button><button type="button" onclick="archiveReport()">أرشفة</button>
+          </div>
+        </form>
+      </article>
+      <article class="panel" id="rewardsPanel"><h3>المكافآت</h3><div id="rewards"></div></article>
+      <article class="panel" id="newsPanel"><h3>شريط الأخبار والتعاميم</h3><div class="ticker"><span>تعميم رقم 43: تحديث إجراءات التوقيع الإلكتروني • حملة نظافة أسبوعية • اعتماد تقرير الإنجاز اليومي •</span></div></article>
+    </section>
+  </main>
+  <footer>نظام آمن ومعتمد — جميع الحقوق محفوظة © بلدية البطائح 2026 — الإصدار 1.0.0</footer>
+  <script src="app.js"></script>
+</body>
+</html>
